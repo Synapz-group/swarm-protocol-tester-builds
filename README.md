@@ -15,4 +15,4 @@ A separate tester APK lives on the Releases page under tag `neon-vice-v0.1.0-tes
 
 ## Santa's on Probation (18+)
 
-Temporary browser preview (web build only, 18+: strong language and rude humour), not yet on the SYNAPZ Arcade: [previews/santas-on-probation/](https://synapz-group.github.io/swarm-protocol-tester-builds/previews/santas-on-probation/?v=3). This does not replace Swarm Protocol builds.
+Temporary browser preview (web build only, 18+: strong language and rude humour), not yet on the SYNAPZ Arcade: [previews/santas-on-probation/](https://synapz-group.github.io/swarm-protocol-tester-builds/previews/santas-on-probation/?v=4). This does not replace Swarm Protocol builds.

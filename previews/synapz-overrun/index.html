@@ -3,7 +3,7 @@
 	<head>
 		<meta charset="utf-8">
 		<meta name="viewport" content="width=device-width, user-scalable=no, initial-scale=1.0">
-		<title>SYNAPZ: Overrun — first playable preview</title>
+		<title>SYNAPZ: Overrun — v3 preview</title>
 		<meta name="robots" content="noindex">
 		<style>
 html, body, #canvas {
@@ -91,12 +91,12 @@ body {
 	z-index: 1;
 }
 		</style>
-		<link id="-gd-engine-icon" rel="icon" type="image/png" href="ovr-v2.icon.png" />
-<link rel="apple-touch-icon" href="ovr-v2.apple-touch-icon.png"/>
+		<link id="-gd-engine-icon" rel="icon" type="image/png" href="ovr-v3.icon.png" />
+<link rel="apple-touch-icon" href="ovr-v3.apple-touch-icon.png"/>
 <style>html,body{background:#05040f;touch-action:none;overscroll-behavior:none;-webkit-user-select:none;user-select:none}</style><script>/* Cap the WebGL backing store at 2x CSS px. Phones often report devicePixelRatio 3; 2x keeps text crisp and fill-rate drops a lot on mid-range GPUs and in software GL. */(function(){try{var cap=2;var proto=Object.getPrototypeOf(window);var d=Object.getOwnPropertyDescriptor(window,'devicePixelRatio')||Object.getOwnPropertyDescriptor(proto,'devicePixelRatio');var g=(d&&d.get)?d.get.bind(window):function(){return 1;};Object.defineProperty(window,'devicePixelRatio',{configurable:true,enumerable:true,get:function(){var v=g();return v>cap?cap:v;}});}catch(e){}})();</script><script>/* SYNAPZ Overrun audio unlock + output monitor. Resumes every Web AudioContext on the first pointer/touch/key gesture (iOS/Android/desktop autoplay policies) and taps the final output through an AnalyserNode so tests can prove sound is actually reaching the speakers. */(function(){var C=window.AudioContext||window.webkitAudioContext;if(!C)return;var A={contexts:[],an:[],gestures:0,resumes:0,unlocked:false,peakMax:0};window.__ovrAudio=A;var oc=AudioNode.prototype.connect;var S=/[?&]strictaudio=1/.test(location.search);A.strict=S;function W(o){var c=o?new C(o):new C();A.contexts.push(c);if(S){/* test-only emulation of a phone autoplay policy: contexts start suspended and resume() is refused until a real user gesture */var rr=c.resume.bind(c);c.suspend();c.resume=function(){return A.gestures>0?rr():Promise.resolve();};}try{var an=c.createAnalyser();an.fftSize=1024;oc.call(an,c.destination);c.__sopAn=an;A.an.push(an);}catch(e){}return c;}W.prototype=C.prototype;window.AudioContext=W;if(window.webkitAudioContext)window.webkitAudioContext=W;AudioNode.prototype.connect=function(d){var x=this.context;if(d&&x&&x.__sopAn&&d===x.destination&&this!==x.__sopAn){var a=Array.prototype.slice.call(arguments);a[0]=x.__sopAn;oc.apply(this,a);return d;}return oc.apply(this,arguments);};A.unlock=function(src){A.gestures++;A.contexts.forEach(function(c){if(c.state!=='running'){A.resumes++;c.resume().then(function(){A.unlocked=true;}).catch(function(){});}else{A.unlocked=true;}try{var b=c.createBuffer(1,1,22050),s=c.createBufferSource();s.buffer=b;oc.call(s,c.destination);s.start(0);}catch(e){}});};A.info=function(){var st=A.contexts.map(function(c){return c.state;});var pk=0,buf=new Float32Array(1024);A.an.forEach(function(an){an.getFloatTimeDomainData(buf);for(var i=0;i<buf.length;i++){var v=Math.abs(buf[i]);if(v>pk)pk=v;}});A.peakMax=Math.max(A.peakMax,pk);return{state:st.length?st[0]:'none',states:st,gestures:A.gestures,resumes:A.resumes,unlocked:A.unlocked,peak:Math.round(pk*1e4)/1e4,peak_max:Math.round(A.peakMax*1e4)/1e4};};['pointerdown','pointerup','touchstart','touchend','mousedown','keydown','click'].forEach(function(t){window.addEventListener(t,function(){A.unlock(t);},{capture:true,passive:true});});document.addEventListener('visibilitychange',function(){if(!document.hidden)A.contexts.forEach(function(c){if(c.state==='suspended')c.resume().catch(function(){});});});})();</script>
 	</head>
 	<body>
-<style>#preview-banner{position:fixed;top:0;left:0;right:0;z-index:2147483647;background:#070a1c;color:#e8f6ff;font:13px/1.35 system-ui,sans-serif;text-align:center;padding:6px 34px 6px 10px;border-bottom:2px solid #4de0ff}#preview-banner b{color:#4de0ff}</style><div id="preview-banner">SYNAPZ: Overrun — <b>first playable</b> · temporary preview<button type="button" aria-label="Dismiss preview notice" onclick="this.parentElement.remove()" style="position:absolute;right:6px;top:50%;transform:translateY(-50%);background:transparent;border:0;color:#4de0ff;font-size:20px;cursor:pointer;line-height:1;padding:4px 6px;">×</button></div>
+<style>#preview-banner{position:fixed;top:0;left:0;right:0;z-index:2147483647;background:#070a1c;color:#e8f6ff;font:13px/1.35 system-ui,sans-serif;text-align:center;padding:6px 34px 6px 10px;border-bottom:2px solid #4de0ff}#preview-banner b{color:#4de0ff}</style><div id="preview-banner">SYNAPZ: Overrun — <b>v3 preview</b> · temporary<button type="button" aria-label="Dismiss preview notice" onclick="this.parentElement.remove()" style="position:absolute;right:6px;top:50%;transform:translateY(-50%);background:transparent;border:0;color:#4de0ff;font-size:20px;cursor:pointer;line-height:1;padding:4px 6px;">×</button></div>
 		<canvas id="canvas">
 			Your browser does not support the canvas tag.
 		</canvas>
@@ -106,14 +106,14 @@ body {
 		</noscript>
 
 		<div id="status">
-			<img id="status-splash" class="show-image--false fullsize--true use-filter--true" src="ovr-v2.png" alt="">
+			<img id="status-splash" class="show-image--false fullsize--true use-filter--true" src="ovr-v3.png" alt="">
 			<progress id="status-progress"></progress>
 			<div id="status-notice"></div>
 		</div>
 
-		<script src="ovr-v2.js"></script>
+		<script src="ovr-v3.js"></script>
 		<script>
-const GODOT_CONFIG = {"args":[],"canvasResizePolicy":2,"emscriptenPoolSize":8,"ensureCrossOriginIsolationHeaders":false,"executable":"ovr-v2","experimentalVK":false,"fileSizes":{"ovr-v2.pck":735080,"ovr-v2.wasm":37700666},"focusCanvas":true,"gdextensionLibs":[],"godotPoolSize":4};
+const GODOT_CONFIG = {"args":[],"canvasResizePolicy":2,"emscriptenPoolSize":8,"ensureCrossOriginIsolationHeaders":false,"executable":"ovr-v3","experimentalVK":false,"fileSizes":{"ovr-v3.pck":793976,"ovr-v3.wasm":37700666},"focusCanvas":true,"gdextensionLibs":[],"godotPoolSize":4};
 const GODOT_THREADS_ENABLED = false;
 const engine = new Engine(GODOT_CONFIG);
 

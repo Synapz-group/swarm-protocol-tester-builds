@@ -1,0 +1,4 @@
+Courier Dash repair preview (synapz-arcade issue #28, ARCADE-GROK-REPAIR-002). Web build only.
+Source: Synapz-group/synapz-arcade branch feat/packet-run, export source commit 2ba3a08f3ffcd2fe6a11954ed58b5afda0eab9ec
+Godot 4.6.3.stable.official.7d41c59c4, web_nothreads_release template. SHA256SUMS lists every exported file.
+Private beta review build: not an approved release. The existing previews/courier-dash/ build is unchanged.

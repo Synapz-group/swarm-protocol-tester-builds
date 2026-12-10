@@ -1,0 +1,4 @@
+Santa's on Probation repair preview (synapz-arcade issue #32, ARCADE-GROK-REPAIR-003). Web build only.
+Source: Synapz-group/synapz-arcade branch feat/santas-on-probation, export source commit 92cc36919cde179c6c6be4b45e0d58d5e9433c66
+Godot 4.6.3.stable.official.7d41c59c4, web_nothreads_release template. SHA256SUMS lists every exported file.
+Private beta review build: not an approved release. The existing previews/santas-on-probation/ build is unchanged.
